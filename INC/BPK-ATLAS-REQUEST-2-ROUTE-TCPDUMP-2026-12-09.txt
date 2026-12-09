@@ -1,0 +1,82 @@
+Brooklyn Park (abpn1) - Atlas request 2, run 2026-12-09 17:09:47 UTC
+Pod: network-debug-pod-bpk3, ns livelink-ignition, node abpn1-atlas-prd-worker-node-pool-xcnvb-sks9c-pjjbq
+
+=== ip addr / route in pod
+Defaulted container "debug" out of: debug, dynatrace-operator (init)
+    inet 100.64.2.54/24 brd 100.64.2.255 scope global eth0
+default via 100.64.2.1 dev eth0 
+100.64.2.0/24 dev eth0 proto kernel scope link src 100.64.2.54 
+
+--- ip route get 10.24.99.22
+10.24.99.22 via 100.64.2.1 dev eth0 src 100.64.2.54 uid 0 
+    cache 
+--- ip route get 10.50.78.77
+10.50.78.77 via 100.64.2.1 dev eth0 src 100.64.2.54 uid 0 
+    cache 
+--- ip route get 10.24.99.20
+10.24.99.20 via 100.64.2.1 dev eth0 src 100.64.2.54 uid 0 
+    cache 
+
+=== tcpdump -nni any 'host 10.24.99.22 or host 10.50.78.77' (45 s) while retrying 1883 on .22 and 12021 on .77 and 49320 on .20
+Defaulted container "debug" out of: debug, dynatrace-operator (init)
+tcpdump: WARNING: any: That device doesn't support promiscuous mode
+(Promiscuous mode not supported on the "any" device)
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+17:09:51.881735 eth0  Out IP 100.64.2.54.52832 > 10.24.99.22.1883: Flags [S], seq 2809335097, win 64860, options [mss 1410,sackOK,TS val 471180358 ecr 0,nop,wscale 7], length 0
+probe 10.24.99.22:1883 rc=143 (try 1)
+probe 10.50.78.77:12021 rc=0 (try 1)
+17:09:52.899531 eth0  Out IP 100.64.2.54.52832 > 10.24.99.22.1883: Flags [S], seq 2809335097, win 64860, options [mss 1410,sackOK,TS val 471181377 ecr 0,nop,wscale 7], length 0
+17:09:54.915544 eth0  Out IP 100.64.2.54.52832 > 10.24.99.22.1883: Flags [S], seq 2809335097, win 64860, options [mss 1410,sackOK,TS val 471183393 ecr 0,nop,wscale 7], length 0
+17:09:56.883015 eth0  Out IP 100.64.2.54.46760 > 10.50.78.77.12021: Flags [S], seq 2870705811, win 64860, options [mss 1410,sackOK,TS val 2619862736 ecr 0,nop,wscale 7], length 0
+17:09:56.911135 eth0  In  IP 10.50.78.77.12021 > 100.64.2.54.46760: Flags [S.], seq 2514783054, ack 2870705812, win 65160, options [mss 1460,sackOK,TS val 1770160841 ecr 2619862736,nop,wscale 7], length 0
+17:09:56.911162 eth0  Out IP 100.64.2.54.46760 > 10.50.78.77.12021: Flags [.], ack 1, win 507, options [nop,nop,TS val 2619862764 ecr 1770160841], length 0
+17:09:56.911335 eth0  Out IP 100.64.2.54.46760 > 10.50.78.77.12021: Flags [F.], seq 1, ack 1, win 507, options [nop,nop,TS val 2619862764probe 10.24.99.20:49320 rc=143 (try 1)
+ ecr 1770160841], length 0
+17:09:56.913578 eth0  Out IP 100.64.2.54.55776 > 10.24.99.20.49320: Flags [S], seq 189111057, win 64860, options [mss 1410,sackOK,TS val 2861251073 ecr 0,nop,wscale 7], length 0
+17:09:56.937779 eth0  In  IP 10.50.78.77.12021 > 100.64.2.54.46760: Flags [F.], seq 1, ack 2, win 510, options [nop,nop,TS val 1770160869 ecr 2619862764], length 0
+17:09:56.937795 eth0  Out IP 100.64.2.54.46760 > 10.50.78.77.12021: Flags [.], ack 2, win 507, options [nop,nop,TS val 2619862791 ecr 1770160869], length 0
+17:09:57.923544 eth0  Out IP 100.64.2.54.55776 > 10.24.99.20.49320: Flags [S], seq 189111057, win 64860, options [mss 1410,sackOK,TS val 2861252083 ecr 0,nop,wscale 7], length 0
+17:09:59.939531 eth0  Out IP 100.64.2.54.55776 > 10.24.99.20.49320: Flags [S], seq 189111057, win 64860, options [mss 1410,sackOK,TS val 2861254099 ecr 0,nop,wscale 7], length 0
+17:10:01.915240 eth0  Out IP 100.64.2.54.50306 > 10.24.99.22.1883: Flags [S], seq 3995337886, win 64860, options [mss 1410,sackOK,TS val 471190392probe 10.24.99.22:1883 rc=143 (try 2)
+probe 10.50.78.77:12021 rc=0 (try 2)
+ ecr 0,nop,wscale 7], length 0
+17:10:02.915534 eth0  Out IP 100.64.2.54.50306 > 10.24.99.22.1883: Flags [S], seq 3995337886, win 64860, options [mss 1410,sackOK,TS val 471191393 ecr 0,nop,wscale 7], length 0
+17:10:04.931528 eth0  Out IP 100.64.2.54.50306 > 10.24.99.22.1883: Flags [S], seq 3995337886, win 64860, options [mss 1410,sackOK,TS val 471193409 ecr 0,nop,wscale 7], length 0
+17:10:06.916960 eth0  Out IP 100.64.2.54.55062 > 10.50.78.77.12021: Flags [S], seq 4196724520, win 64860, options [mss 1410,sackOK,TS val 2619872770 ecr 0,nop,wscale 7], length 0
+17:10:06.944787 eth0  In  IP 10.50.78.77.12021 > 100.64.2.54.55062: Flags [S.], seq 3414335104, ack 4196724521, win 65160, options [mss 1460,sackOK,TS val 845207217 ecr 2619872770,nop,wscale 7], length 0
+17:10:06.944810 eth0  Out IP 100.64.2.54.55062 > 10.50.78.77.12021: Flags [.], ack 1, win 507, options [nop,nop,TS val 2619872798 ecr 845207217], length 0
+17:10:06.944962 eth0  Out IP 100.64.2.54.55062 > 10.50.78.77.12021: Flags [F.], seq 1, ack 1, win 507, options [probe 10.24.99.20:49320 rc=143 (try 2)
+nop,nop,TS val 2619872798 ecr 845207217], length 0
+17:10:06.947068 eth0  Out IP 100.64.2.54.42334 > 10.24.99.20.49320: Flags [S], seq 2038641348, win 64860, options [mss 1410,sackOK,TS val 2861261106 ecr 0,nop,wscale 7], length 0
+17:10:06.972245 eth0  In  IP 10.50.78.77.12021 > 100.64.2.54.55062: Flags [F.], seq 1, ack 2, win 510, options [nop,nop,TS val 845207245 ecr 2619872798], length 0
+17:10:06.972262 eth0  Out IP 100.64.2.54.55062 > 10.50.78.77.12021: Flags [.], ack 2, win 507, options [nop,nop,TS val 2619872825 ecr 845207245], length 0
+17:10:07.975543 eth0  Out IP 100.64.2.54.42334 > 10.24.99.20.49320: Flags [S], seq 2038641348, win 64860, options [mss 1410,sackOK,TS val 2861262135 ecr 0,nop,wscale 7], length 0
+17:10:09.991533 eth0  Out IP 100.64.2.54.42334 > 10.24.99.20.49320: Flags [S], seq 2038641348, win 64860, options [mss 1410,sackOK,TS val 2861264151 ecr 0,nop,wscale 7], length 0
+17:10:11.948765 eth0  Out IP 100.64.2.54.44406 > 10.24.99.22.1883: Flags [S], seq 153474245, win 64860, options [mss 1410probe 10.24.99.22:1883 rc=143 (try 3)
+probe 10.50.78.77:12021 rc=0 (try 3)
+,sackOK,TS val 471200426 ecr 0,nop,wscale 7], length 0
+17:10:12.963562 eth0  Out IP 100.64.2.54.44406 > 10.24.99.22.1883: Flags [S], seq 153474245, win 64860, options [mss 1410,sackOK,TS val 471201441 ecr 0,nop,wscale 7], length 0
+17:10:14.983534 eth0  Out IP 100.64.2.54.44406 > 10.24.99.22.1883: Flags [S], seq 153474245, win 64860, options [mss 1410,sackOK,TS val 471203461 ecr 0,nop,wscale 7], length 0
+17:10:16.950547 eth0  Out IP 100.64.2.54.46790 > 10.50.78.77.12021: Flags [S], seq 1654546122, win 64860, options [mss 1410,sackOK,TS val 2619882804 ecr 0,nop,wscale 7], length 0
+17:10:16.978036 eth0  In  IP 10.50.78.77.12021 > 100.64.2.54.46790: Flags [S.], seq 2024654407, ack 1654546123, win 65160, options [mss 1460,sackOK,TS val 1933984650 ecr 2619882804,nop,wscale 7], length 0
+17:10:16.978068 eth0  Out IP 100.64.2.54.46790 > 10.50.78.77.12021: Flags [.], ack 1, win 507, options [nop,nop,TS val 2619882831 ecr 1933984650], length 0
+17:10:16.978288 eth0  Out IP 100.64.2.54.46790 > 10.50.78.77.12021: Flags [F.]probe 10.24.99.20:49320 rc=143 (try 3)
+, seq 1, ack 1, win 507, options [nop,nop,TS val 2619882831 ecr 1933984650], length 0
+17:10:16.980697 eth0  Out IP 100.64.2.54.54002 > 10.24.99.20.49320: Flags [S], seq 23622811, win 64860, options [mss 1410,sackOK,TS val 2861271140 ecr 0,nop,wscale 7], length 0
+17:10:17.004484 eth0  In  IP 10.50.78.77.12021 > 100.64.2.54.46790: Flags [F.], seq 1, ack 2, win 510, options [nop,nop,TS val 1933984677 ecr 2619882831], length 0
+17:10:17.004511 eth0  Out IP 100.64.2.54.46790 > 10.50.78.77.12021: Flags [.], ack 2, win 507, options [nop,nop,TS val 2619882857 ecr 1933984677], length 0
+17:10:17.987535 eth0  Out IP 100.64.2.54.54002 > 10.24.99.20.49320: Flags [S], seq 23622811, win 64860, options [mss 1410,sackOK,TS val 2861272147 ecr 0,nop,wscale 7], length 0
+17:10:20.003538 eth0  Out IP 100.64.2.54.54002 > 10.24.99.20.49320: Flags [S], seq 23622811, win 64860, options [mss 1410,sackOK,TS val 2861274163 ecr 0,nop,wscale 7], length 0
+
+36 packets captured
+36 packets received by filter
+0 packets dropped by kernel
+done
+
+=== Summary (2026-12-09 17:10 UTC)
+- ip route get for 10.24.99.22, 10.24.99.20 and 10.50.78.77 are identical: via 100.64.2.1 dev eth0 src 100.64.2.54. The pod has one default route, so the failing and the working destinations use the same in-cluster path.
+- 10.50.78.77:12021 (eDHR Oracle): full handshake, data and FIN (3 of 3 tries).
+- 10.24.99.22:1883 and 10.24.99.20:49320: SYN sent and retransmitted (about 1 s and 3 s), no SYN-ACK, no RST, no ICMP (3 of 3 tries). Capture is inside the pod (pre-SNAT).
+- From WSL (corp source): 10.24.99.22 tcp 1883, 443, 22 OPEN; 10.24.99.20 tcp 3389 OPEN, 49320 timeout (49320 times out from WSL at every site, so WSL cannot judge Kepware).
+- Host firewall of .22/.20 for sources 10.24.100.2 and 172.18.224.48/28 cannot be read from here (no host access). Needs the host owners.

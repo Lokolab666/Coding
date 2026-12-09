@@ -1,0 +1,138 @@
+Brooklyn Park debug pod test (netshoot, network-debug-pod-bpk2, livelink-ignition, node ...-pjjbq, pod IP 100.64.2.53)
+=== 2026-12-08T17:00:37Z pod/node
+network-debug-pod-bpk2   1/1   Running   0     32s   100.64.2.53   abpn1-atlas-prd-worker-node-pool-xcnvb-sks9c-pjjbq   <none>   <none>
+=== tools
+/usr/bin/tcpdump /usr/bin/traceroute /usr/bin/tcptraceroute /usr/bin/nmap /usr/bin/nc /sbin/ip 
+0
+    inet 100.64.2.53/24 brd 100.64.2.255 scope global eth0
+default via 100.64.2.1 dev eth0 
+100.64.2.0/24 dev eth0 proto kernel scope link src 100.64.2.53 
+=== TCP probes (timeout 5s)
+10.24.99.134:1883 rc=0 (0=open 1=refused 124=timeout)
+10.24.99.134:443 rc=0 (0=open 1=refused 124=timeout)
+10.24.99.22:1883 rc=143 (0=open 1=refused 124=timeout)
+Terminated                 timeout 5 bash -c 'exec 3<>/dev/tcp/10.24.99.22/1883' 2> /dev/null
+Terminated                 timeout 5 bash -c 'exec 3<>/dev/tcp/10.24.99.20/49320' 2> /dev/null
+10.24.99.20:49320 rc=143 (0=open 1=refused 124=timeout)
+Terminated                 timeout 5 bash -c 'exec 3<>/dev/tcp/10.24.99.22/22' 2> /dev/null
+10.24.99.22:22 rc=143 (0=open 1=refused 124=timeout)
+10.24.99.20:502 rc=143 (0=open 1=refused 124=timeout)
+Terminated                 timeout 5 bash -c 'exec 3<>/dev/tcp/10.24.99.20/502' 2> /dev/null
+=== tcpdump + probe (6s)
+tcpdump: WARNING: any: That device doesn't support promiscuous mode
+(Promiscuous mode not supported on the "any" device)
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+probe 10.24.99.134:1883 rc=0
+17:01:08.542421 eth0  Out IP 100.64.2.53.54102 > 10.24.99.134.1883: Flags [S], seq 3562668329, win 64860, options [mss 1410,sackOK,TS val 2814294725 ecr 0,nop,wscale 7], length 0
+17:01:08.544375 eth0  In  IP 10.24.99.134.1883 > 100.64.2.53.54102: Flags [S.], seq 2530512140, ack 3562668330, win 64308, options [mss 1410,sackOK,TS val 3193737497 ecr 2814294725,nop,wscale 7], length 0
+17:01:08.544395 eth0  Out IP 100.64.2.53.54102 > 10.24.99.134.1883: Flags [.], ack 1, win 507, options [nop,nop,TS val 2814294727 ecr 3193737497], length 0
+17:01:08.544524 eth0  Out IP 100.64.2.53.54102 > 10.24.99.134.1883: Flags [F.], seq 1, ack 1, win 507, options [nop,nop,TS val 2814294728 ecr 3193737497], length 0
+17:01:08.545598 eth0  In  IP 10.24.99.134.1883 > 100.64.2.53.54102: Flags [.], ack 2, win 503, options [nop,nop,TS val 3193737499 ecr 2814294728], length 0
+17:01:08.546643 eth0  Out IP 100.64.2.53.37052 > 10.24.99.22.1883: Flags [S], seq 2585607135, win 64860, options [mss 1410,sackOK,TS val 4016494960 ecr 0,nop,wscale 7], length 0
+17:01:08.547237 eth0  In  IP 10.24.99.134.1883 > 100.64.2.53.54102: Flags [F.], seq 1, ack 2, win 503, options [nop,nop,TS val 3193737500 ecr 2814294728], length 0
+17:01:08.547245 eth0  Out IP 100.64.2.53.54102 > 10.24.99.134.1883: Flags [.], ack 2, win 507, options [nop,nop,TS val 2814294730 ecr 3193737500], length 0
+17:01:09.571529 eth0  Out IP 100.64.2.53.37052 > 10.24.99.22.1883: Flags [S], seq 2585607135, win 64860, options [mss 1410,sackOK,TS val 4016495985 ecr 0,nop,wscale 7], length 0
+17:01:11.587544 eth0  Out IP 100.64.2.53.37052 > 10.24.99.22.1883: Flags [S], seq 2585607135, win 64860, options [mss 1410,sackOK,TS val 4016498001 ecr 0,nop,wscale 7], length 0
+Terminated                 timeout 4 bash -c "exec 3<>/dev/tcp/${t%:*}/${t#*:}" 2> /dev/null
+probe 10.24.99.22:1883 rc=143
+17:01:12.548305 eth0  Out IP 100.64.2.53.47428 > 10.24.99.20.49320: Flags [S], seq 585297186, win 64860, options [mss 1410,sackOK,TS val 1450053375 ecr 0,nop,wscale 7], length 0
+17:01:13.571529 eth0  Out IP 100.64.2.53.47428 > 10.24.99.20.49320: Flags [S], seq 585297186, win 64860, options [mss 1410,sackOK,TS val 1450054399 ecr 0,nop,wscale 7], length 0
+17:01:15.587529 eth0  Out IP 100.64.2.53.47428 > 10.24.99.20.49320: Flags [S], seq 585297186, win 64860, options [mss 1410,sackOK,TS val 1450056415 ecr 0,nop,wscale 7], length 0
+probe 10.24.99.20:49320 rc=143
+Terminated                 timeout 4 bash -c "exec 3<>/dev/tcp/${t%:*}/${t#*:}" 2> /dev/null
+
+13 packets captured
+13 packets received by filter
+0 packets dropped by kernel
+=== tcp traceroute
+-- 10.24.99.134:1883
+traceroute: unrecognized option: T
+BusyBox v1.37.0 (2026-01-10 15:38:28 UTC) multi-call binary.
+
+Usage: traceroute [-46IFlnrv] [-f 1ST_TTL] [-m MAXTTL] [-q PROBES] [-p PORT]
+	[-t TOS] [-w WAIT_SEC] [-s SRC_IP] [-i IFACE]
+	[-z PAUSE_MSEC] HOST [BYTES]
+
+Trace the route to HOST
+
+	-4,-6	Force IP or IPv6 name resolution
+	-F	Set don't fragment bit
+	-I	Use ICMP ECHO instead of UDP datagrams
+	-l	Display TTL value of the returned packet
+	-n	Print numeric addresses
+	-r	Bypass routing tables, send directly to HOST
+	-v	Verbose
+-- 10.24.99.22:1883
+traceroute: unrecognized option: T
+BusyBox v1.37.0 (2026-01-10 15:38:28 UTC) multi-call binary.
+
+Usage: traceroute [-46IFlnrv] [-f 1ST_TTL] [-m MAXTTL] [-q PROBES] [-p PORT]
+	[-t TOS] [-w WAIT_SEC] [-s SRC_IP] [-i IFACE]
+	[-z PAUSE_MSEC] HOST [BYTES]
+
+Trace the route to HOST
+
+	-4,-6	Force IP or IPv6 name resolution
+	-F	Set don't fragment bit
+	-I	Use ICMP ECHO instead of UDP datagrams
+	-l	Display TTL value of the returned packet
+	-n	Print numeric addresses
+	-r	Bypass routing tables, send directly to HOST
+	-v	Verbose
+-- 10.24.99.20:49320
+traceroute: unrecognized option: T
+BusyBox v1.37.0 (2026-01-10 15:38:28 UTC) multi-call binary.
+
+Usage: traceroute [-46IFlnrv] [-f 1ST_TTL] [-m MAXTTL] [-q PROBES] [-p PORT]
+	[-t TOS] [-w WAIT_SEC] [-s SRC_IP] [-i IFACE]
+	[-z PAUSE_MSEC] HOST [BYTES]
+
+Trace the route to HOST
+
+	-4,-6	Force IP or IPv6 name resolution
+	-F	Set don't fragment bit
+	-I	Use ICMP ECHO instead of UDP datagrams
+	-l	Display TTL value of the returned packet
+	-n	Print numeric addresses
+	-r	Bypass routing tables, send directly to HOST
+	-v	Verbose
+
+-- tcptraceroute 10.24.99.134:1883
+Selected device eth0, address 100.64.2.53, port 37743 for outgoing packets
+Tracing the path to 10.24.99.134 on TCP port 1883, 10 hops max
+ 1  *
+ 2  *
+ 3  10.24.99.134 [open]  1.569 ms
+-- tcptraceroute 10.24.99.22:1883
+Selected device eth0, address 100.64.2.53, port 35771 for outgoing packets
+Tracing the path to 10.24.99.22 on TCP port 1883, 10 hops max
+ 1  100.64.2.1  0.470 ms
+ 2  172.18.224.49  0.454 ms
+ 3  100.64.0.4  0.403 ms
+ 4  *
+ 5  *
+ 6  *
+ 7  *
+ 8  *
+ 9  *
+10  *
+Destination not reached
+-- tcptraceroute 10.24.99.20:49320
+Selected device eth0, address 100.64.2.53, port 33721 for outgoing packets
+Tracing the path to 10.24.99.20 on TCP port 49320, 10 hops max
+ 1  100.64.2.1  0.772 ms
+ 2  172.18.224.49  0.394 ms
+ 3  100.64.0.4  0.292 ms
+ 4  *
+ 5  *
+ 6  *
+ 7  *
+ 8  *
+ 9  *
+10  *
+Destination not reached
+-- ICMP ping
+2 packets transmitted, 0 received, 100% packet loss, time 1004ms   <- 10.24.99.134
+2 packets transmitted, 0 received, 100% packet loss, time 1021ms   <- 10.24.99.22
+2 packets transmitted, 0 received, 100% packet loss, time 1020ms   <- 10.24.99.20

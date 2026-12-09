@@ -1,0 +1,69 @@
+Brooklyn Park (abpn1) - Atlas requested test, run 2026-12-08 18:24Z (UTC)
+Pod: network-debug-pod-bpk2, ns livelink-ignition, node abpn1-atlas-prd-worker-node-pool-xcnvb-sks9c-pjjbq, pod IP 100.64.2.53
+Note: capture is inside the pod (pre-SNAT). Node-level capture needs Atlas.
+
+=== 2026-12-08T18:24:57Z tcpdump (Atlas filter, from inside pod) while retrying 1883
+tcpdump: WARNING: any: That device doesn't support promiscuous mode
+(Promiscuous mode not supported on the "any" device)
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+18:24:59.751646 eth0  Out IP 100.64.2.53.43130 > 10.24.99.22.1883: Flags [S], seq 3407715357, win 64860, options [mss 1410,sackOK,TS val 4021526165 ecr 0,nop,wscale 7], length 0
+18:25:00.771538 eth0  Out IP 100.64.2.53.43130 > 10.24.99.22.1883: Flags [S], seq 3407715357, win 64860, options [mss 1410,sackOK,TS val 4021527185 ecr 0,nop,wscale 7], length 0
+18:25:02.787531 eth0  Out IP 100.64.2.53.43130 > 10.24.99.22.1883: Flags [S], seq 3407715357, win 64860, options [mss 1410,sackOK,TS val 4021529201 ecr 0,nop,wscale 7], length 0
+probe 10.24.99.22:1883 rc=143
+probe 10.24.99.134:1883 rc=0
+18:25:04.758344 eth0  Out IP 100.64.2.53.56604 > 10.24.99.134.1883: Flags [S], seq 447621056, win 64860, options [mss 1410,sackOK,TS val 2819330941 ecr 0,nop,wscale 7], length 0
+18:25:04.759830 eth0  In  IP 10.24.99.134.1883 > 100.64.2.53.56604: Flags [S.], seq 226601819, ack 447621057, win 64308, options [mss 1410,sackOK,TS val 3198773710 ecr 2819330941,nop,wscale 7], length 0
+18:25:04.759851 eth0  Out IP 100.64.2.53.56604 > 10.24.99.134.1883: Flags [.], ack 1, win 507, options [nop,nop,TS val 2819330943 ecr 3198773710], length 0
+18:25:04.759958 eth0  Out IP 100.64.2.53.56604 > 10.24.99.134.1883: Flags [F.], seq 1, ack 1, win 507, options [nop,nop,TS val 2819330943 ecr 3198773710], length 0
+18:25:04.760292 eth0  In  IP 10.24.99.134.1883 > 100.64.2.53.56604: Flags [.], ack 2, win 503, options [nop,nop,TS val 3198773711 ecr 2819330943], length 0
+18:25:04.762092 eth0  Out IP 100.64.2.53.40766 > 10.24.99.22.1883: Flags [S], seq 439840725, win 64860, options [mss 1410,sackOK,TS val 4021531175 ecr 0,nop,wscale 7], length 0
+18:25:04.764000 eth0  In  IP 10.24.99.134.1883 > 100.64.2.53.56604: Flags [F.], seq 1, ack 2, win 503, options [nop,nop,TS val 3198773715 ecr 2819330943], length 0
+18:25:04.764008 eth0  Out IP 100.64.2.53.56604 > 10.24.99.134.1883: Flags [.], ack 2, win 507, options [nop,nop,TS val 2819330947 ecr 3198773715], length 0
+18:25:05.767528 eth0  Out IP 100.64.2.53.40766 > 10.24.99.22.1883: Flags [S], seq 439840725, win 64860, options [mss 1410,sackOK,TS val 4021532181 ecr 0,nop,wscale 7], length 0
+18:25:07.779536 eth0  Out IP 100.64.2.53.40766 > 10.24.99.22.1883: Flags [S], seq 439840725, win 64860, options [mss 1410,sackOK,TS val 4021534193 ecr 0,nop,wscale 7], length 0
+probe 10.24.99.22:1883 rc=143
+probe 10.24.99.134:1883 rc=0
+18:25:09.763917 eth0  Out IP 100.64.2.53.56612 > 10.24.99.134.1883: Flags [S], seq 216164572, win 64860, options [mss 1410,sackOK,TS val 2819335947 ecr 0,nop,wscale 7], length 0
+18:25:09.764843 eth0  In  IP 10.24.99.134.1883 > 100.64.2.53.56612: Flags [S.], seq 2258153222, ack 216164573, win 64308, options [mss 1410,sackOK,TS val 1613311399 ecr 2819335947,nop,wscale 7], length 0
+18:25:09.764867 eth0  Out IP 100.64.2.53.56612 > 10.24.99.134.1883: Flags [.], ack 1, win 507, options [nop,nop,TS val 2819335948 ecr 1613311399], length 0
+18:25:09.764961 eth0  Out IP 100.64.2.53.56612 > 10.24.99.134.1883: Flags [F.], seq 1, ack 1, win 507, options [nop,nop,TS val 2819335948 ecr 1613311399], length 0
+18:25:09.767557 eth0  In  IP 10.24.99.134.1883 > 100.64.2.53.56612: Flags [.], ack 2, win 503, options [nop,nop,TS val 1613311402 ecr 2819335948], length 0
+18:25:09.771270 eth0  In  IP 10.24.99.134.1883 > 100.64.2.53.56612: Flags [F.], seq 1, ack 2, win 503, options [nop,nop,TS val 1613311405 ecr 2819335948], length 0
+18:25:09.771281 eth0  Out IP 100.64.2.53.56612 > 10.24.99.134.1883: Flags [.], ack 2, win 507, options [nop,nop,TS val 2819335954 ecr 1613311405], length 0
+
+20 packets captured
+20 packets received by filter
+0 packets dropped by kernel
+=== tcptraceroute port 443
+-- 10.24.99.134:443
+Tracing the path to 10.24.99.134 on TCP port 443 (https), 10 hops max
+ 1  *
+ 2  *
+ 3  10.24.99.134 [open]  1.321 ms
+-- 10.24.99.22:443
+Tracing the path to 10.24.99.22 on TCP port 443 (https), 10 hops max
+ 1  *
+ 2  *
+ 3  *
+ 4  *
+ 5  *
+ 6  *
+ 7  *
+ 8  *
+ 9  *
+10  *
+Destination not reached
+-- 10.24.99.20:443
+Tracing the path to 10.24.99.20 on TCP port 443 (https), 10 hops max
+ 1  *
+ 2  *
+ 3  *
+ 4  *
+ 5  *
+ 6  *
+ 7  *
+ 8  *
+ 9  *
+10  *
+Destination not reached
